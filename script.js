@@ -10,9 +10,7 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-   return prompt('Choose anyone option of these three: "Rock", "Paper", "Scissor".').toUpperCase();
-}
+let getHumanChoice;
 
 let humanScore = 0;
 let computerScore = 0;
@@ -30,16 +28,15 @@ function playRound(humanChoice, computerChoice) {
         alert(`You won! Scissor beats Paper. Play next round.`)
         humanScore += 1;
     } else {
-        alert(`You lost! ${computerChoice} beats ${humanChoice}. Play next round.`);
+        alert(`You lost! Play next round.`);
         computerScore += 1;
     }
 }
 
-function playGame() {
-    for (let i = 0; i < 5; i++) {
-        playRound(getHumanChoice(), getComputerChoice());
-    }
-    return (humanScore > computerScore) ? alert(`You are the WINNER! You won ${humanScore} rounds.`) : alert(`You lost! You lost ${computerScore} rounds. Good luck next time.`);
-}
+let buttons = document.querySelectorAll('button');
 
-playGame();
+buttons.forEach((button) =>
+button.addEventListener('click', () => {
+    getHumanChoice = button.id;
+    playRound(getHumanChoice, getComputerChoice())}
+))
